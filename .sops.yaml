@@ -1,6 +1,6 @@
 keys:
   - &users:
-    - &honnip E4DD51F7FA3FDCF1BAF6A72C576E43EF8482E415
+    - &honnip age1ysq7zyqka3jy8j3mk3nq3ls2htevjf05rrvt5y4f085k9u432fms08yktk
   - &hosts:
     - &acrux age1k2af0z8tvnadee9zsjecz6x4u9hd38j3r2n4ayy57329uqvuz3msqkf0df
     - &antares age10cyk506rm4n5ef0wh8rg53gup4uua6rr0kpnep5yge3emvvndfnqtr3m8u
@@ -10,26 +10,22 @@ creation_rules:
   - path_regex: hosts/acrux/secrets.ya?ml$
     key_groups:
     - age:
-      - *acrux
-      pgp:
       - *honnip
+      - *acrux
   - path_regex: hosts/antares/secrets.ya?ml$
     key_groups:
     - age:
-      - *antares
-      pgp:
       - *honnip
+      - *antares
   - path_regex: hosts/canopus/secrets.ya?ml$
     key_groups:
     - age:
-      - *canopus
-      pgp:
       - *honnip
+      - *canopus
   - path_regex: hosts/modules/secrets.ya?ml$
     key_groups:
     - age:
+      - *honnip
       - *acrux
       - *antares
       - *canopus
-      pgp:
-      - *honnip

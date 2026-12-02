@@ -1,4 +1,8 @@
-{ osConfig, ... }:
+{ pkgs, osConfig, ... }:
+let
+  email = "me@honnip.page";
+  publicKeyFile = ../../honnip.pub;
+in
 {
   programs.git = {
     enable = true;
@@ -8,9 +12,9 @@
         defaultBranch = "main";
       };
       user = {
-        name = "Honnip";
-        email = "me@honnip.page";
-        signing.key = "576E43EF8482E415";
+        name = "honnip";
+        inherit email;
+        signingkey = "${publicKeyFile}";
       };
       core = {
         editor = "hx";
@@ -18,6 +22,10 @@
       };
       color = {
         ui = "auto";
+      };
+      gpg = {
+        format = "ssh";
+        ssh.allowedSignersFile = "${pkgs.writeText "allowed-signers" "${email} ${builtins.readFile publicKeyFile}"}";
       };
       commit = {
         gpgsign = true;

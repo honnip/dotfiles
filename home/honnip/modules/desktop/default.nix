@@ -9,6 +9,8 @@
   ];
 
   home.packages = with pkgs; [
+    bitwarden-desktop
+
     obs-studio
     vlc
 
@@ -24,5 +26,9 @@
 
   xdg.mimeApps.defaultApplications = {
     "text/csv" = "calc.desktop";
+  };
+
+  systemd.user.sessionVariables = {
+    SSH_AUTH_SOCK = "$HOME/.bitwarden-ssh-agent.sock";
   };
 }

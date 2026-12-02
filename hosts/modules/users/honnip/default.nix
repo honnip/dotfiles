@@ -23,7 +23,7 @@ in
 
     openssh.authorizedKeys.keys = [
       (builtins.readFile ../../../${hostName}/ssh_host_ed25519_key.pub)
-      (builtins.readFile ../../../../home/honnip/ssh.pub)
+      (builtins.readFile ../../../../home/honnip/honnip.pub)
     ];
     hashedPasswordFile = config.sops.secrets.honnip-password.path;
   };
