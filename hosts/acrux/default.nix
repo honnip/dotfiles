@@ -30,5 +30,8 @@
 
   services.nixseparatedebuginfod2.enable = true;
 
+  # Compressed swap in RAM; acrux has no swap device.
+  zramSwap.enable = true;
+
   nix.settings.max-jobs = 10;
 }
