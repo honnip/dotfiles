@@ -8,6 +8,8 @@ in
     enable = true;
     settings = {
       PasswordAuthentication = false;
+      # Otherwise PAM still takes the password through keyboard-interactive.
+      KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
       # Automatically remove stale sockets
       StreamLocalBindUnlink = "yes";
