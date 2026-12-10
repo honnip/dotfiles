@@ -26,6 +26,9 @@ in
 {
   nix = {
     distributedBuilds = true;
+    # Builders fetch dependencies from the binary caches instead of having
+    # this machine upload them over SSH.
+    settings.builders-use-substitutes = true;
     buildMachines = builtins.map (n: makeMachine n) machineNames;
   };
 }
