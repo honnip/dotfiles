@@ -30,6 +30,8 @@
 
   services.nixseparatedebuginfod2.enable = true;
 
+  virtualisation.libvirtd.enable = true;
+
   # Compressed swap in RAM; acrux has no swap device.
   zramSwap.enable = true;
 
