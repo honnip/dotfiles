@@ -36,26 +36,6 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    legalize-cli = {
-      url = "github:legalize-kr/cli-tools?ref=v0.5.3";
-      flake = false;
-    };
-    legalize-skills = {
-      url = "github:legalize-kr/agent-skills?&ref=v0.2.4";
-      flake = false;
-    };
-    superpowers = {
-      url = "github:obra/superpowers?ref=v7.0.2";
-      flake = false;
-    };
-    humanizer = {
-      url = "github:blader/humanizer?ref=v4.0.0";
-      flake = false;
-    };
-    simple-english = {
-      url = "github:AminBlg/SimpleEnglish?ref=v2.1.2";
-      flake = false;
-    };
   };
 
   outputs =
