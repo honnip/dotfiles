@@ -29,4 +29,7 @@
 
   nixpkgs.hostPlatform = "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = true;
+
+  # Monthly scrub to catch silent corruption while the data is still readable.
+  services.btrfs.autoScrub.enable = true;
 }
