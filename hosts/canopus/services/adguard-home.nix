@@ -1,8 +1,14 @@
+{ config, ... }:
+let
+  base = "${config.networking.hostName}.capybara-ide.ts.net";
+in
 {
   services.adguardhome = {
     enable = true;
     mutableSettings = false;
     settings = {
+      # The web UI has no login; Caddy serves it to the tailnet only.
+      http.address = "127.0.0.1:3000";
       dns = {
         bind_hosts = [ "0.0.0.0" ];
         upstream_dns = [
@@ -94,6 +100,11 @@
       user_rules = [ "@@cdn.discordapp.com" ];
     };
   };
+
+  services.caddy.virtualHosts.${base}.extraConfig = ''
+    import tailscale_auth
+    reverse_proxy ${config.services.adguardhome.settings.http.address}
+  '';
 
   services.tailscale.extraUpFlags = [ "--accept-dns=false" ];
 }
