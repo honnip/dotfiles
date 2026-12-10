@@ -22,8 +22,6 @@
   ];
 
   networking.hostName = "acrux";
-  networking.firewall.allowedTCPPorts = [ 9300 ];
-  networking.firewall.allowedUDPPorts = [ 9300 ];
 
   environment.systemPackages = with pkgs; [ nautilus-python ];
   environment.pathsToLink = [ "/share/nautilus-python/extensions" ];
