@@ -24,8 +24,8 @@ jobs:
       - name: Caches the inputs
         uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
         with:
-          primary-key: nix-store-${{ hashFiles('**/flake.lock') }}
-          restore-prefixes-first-match: nix-store-
+          primary-key: nix-store-nix-diff-${{ hashFiles('**/flake.lock') }}
+          restore-prefixes-first-match: nix-store-nix-diff-
       - name: Compare derivations and comment
         uses: natsukium/nix-diff-action@98f606826342376a063160500a3ebf8664d933e9 # v1.2.1
         with:
