@@ -14,8 +14,10 @@ in
         upstream_dns = [
           "https://dns.cloudflare.com/dns-query"
           "https://dns.google/dns-query"
-          "1.1.1.1"
         ];
+        # Plain DNS only when every encrypted upstream fails. As an upstream
+        # it got its share of queries in load-balancing mode.
+        fallback_dns = [ "1.1.1.1" ];
         bootstrap_dns = [
           "1.1.1.1"
           "8.8.8.8"
@@ -28,6 +30,9 @@ in
           custom_ip = "43.224.104.0"; # random ip from seoul
         };
         enable_dnssec = true;
+        cache_size = 33554432; # 32 MiB, up from 4 MiB
+        # Answer from cache past the TTL and refresh in the background.
+        cache_optimistic = true;
       };
       filters = [
         {
