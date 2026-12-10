@@ -27,8 +27,8 @@ jobs:
       - name: Caches the inputs
         uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
         with:
-          primary-key: nix-store-${{ hashFiles('**/flake.lock') }}
-          restore-prefixes-first-match: nix-store-
+          primary-key: nix-store-lint-${{ hashFiles('**/flake.lock') }}
+          restore-prefixes-first-match: nix-store-lint-
       - name: Lint workflows
         run: nix run nixpkgs#actionlint
       - name: Check for unused bindings
