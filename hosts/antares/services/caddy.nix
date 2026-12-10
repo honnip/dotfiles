@@ -27,6 +27,5 @@ in
         '';
       };
     };
-    tailscale.permitCertUid = "caddy";
   };
 }

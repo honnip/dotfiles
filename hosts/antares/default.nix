@@ -9,6 +9,7 @@
     ../modules/syncthing.nix
     ../modules/remote-build.nix
     ../modules/server.nix
+    ../modules/caddy-tailscale-auth.nix
 
     ./services
   ];
