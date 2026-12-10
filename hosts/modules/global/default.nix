@@ -33,6 +33,10 @@
 
   boot.tmp.cleanOnBoot = lib.mkDefault true;
 
+  # Every host has a 500 MiB ESP. Each generation with a new kernel or
+  # initrd adds its own copy there, so an unbounded list fills it up.
+  boot.loader.systemd-boot.configurationLimit = lib.mkDefault 5;
+
   services.dbus.implementation = "broker";
 
   programs.git.package = lib.mkDefault pkgs.gitMinimal;

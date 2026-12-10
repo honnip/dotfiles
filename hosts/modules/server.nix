@@ -9,8 +9,6 @@
     stub-ld.enable = lib.mkDefault false;
   };
 
-  boot.loader.systemd-boot.configurationLimit = lib.mkDefault 5;
-
   fonts.fontconfig.enable = lib.mkDefault false;
 
   xdg.autostart.enable = lib.mkDefault false;
