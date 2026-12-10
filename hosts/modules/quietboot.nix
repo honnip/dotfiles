@@ -3,7 +3,7 @@
     plymouth = {
       enable = true;
     };
-    loader.timeout = 0;
+    loader.timeout = 3;
     kernelParams = [
       "quiet"
       "loglevel=4"
