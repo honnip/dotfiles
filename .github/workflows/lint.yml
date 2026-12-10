@@ -30,8 +30,8 @@ jobs:
           primary-key: nix-store-lint-${{ hashFiles('**/flake.lock') }}
           restore-prefixes-first-match: nix-store-lint-
       - name: Lint workflows
-        run: nix run nixpkgs#actionlint
+        run: nix run --inputs-from . nixpkgs#actionlint
       - name: Check for unused bindings
-        run: nix run nixpkgs#deadnix -- --fail -_ .
+        run: nix run --inputs-from . nixpkgs#deadnix -- --fail -_ .
       - name: Check formatting
         run: nix fmt -- --ci
