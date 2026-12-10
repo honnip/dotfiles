@@ -36,10 +36,6 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hermes = {
-      url = "github:NousResearch/hermes-agent?ref=v0.22.2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     legalize-cli = {
       url = "github:legalize-kr/cli-tools?ref=v0.5.3";
       flake = false;
