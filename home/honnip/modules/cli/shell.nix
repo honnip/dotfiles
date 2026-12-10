@@ -74,7 +74,8 @@
             cd $dirprev[-1]
 
             # after exit, check if there are mounts inside tmpdir
-            if awk '{ print $2 }' /etc/mtab | grep $tmp
+            set -l mounts (awk '{ print $2 }' /proc/self/mounts)
+            if contains -- $tmp $mounts; or string match -q -- "$tmp/*" $mounts
               echo >&2 \
                 (set_color red)"refusing to purge $tmp due to mounts!" \
                 (set_color normal)
