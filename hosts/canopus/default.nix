@@ -8,6 +8,7 @@
     ../modules/tailscale-exit-node.nix
     ../modules/remote-build.nix
     ../modules/server.nix
+    ../modules/caddy-tailscale-auth.nix
 
     ./services
   ];
