@@ -31,6 +31,15 @@ in
           header_up X-Real-IP {remote_host}
         }
       }
+      redir /syncthing /syncthing/ 308
+      handle_path /syncthing/* {
+        import tailscale_auth
+        # Syncthing refuses requests whose Host is not its own address
+        # while the GUI has no password.
+        reverse_proxy ${config.services.syncthing.guiAddress} {
+          header_up Host {upstream_hostport}
+        }
+      }
       handle /hister/* {
         reverse_proxy 127.0.0.1:${toString config.services.hister.port}
       }

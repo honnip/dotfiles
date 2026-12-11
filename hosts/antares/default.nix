@@ -14,8 +14,6 @@
     ./services
   ];
 
-  services.syncthing.guiAddress = "0.0.0.0:8384";
-
   nix.settings.max-jobs = 2;
 
   networking.hostName = "antares";
