@@ -13,6 +13,9 @@
         nix-fast-build
         colmena
         ;
+      nil = prev.nil.override { nix = prev.lixPackageSets.stable.lix; };
+      nix-direnv = prev.nix-direnv.override { nix = prev.lixPackageSets.stable.lix; };
+      comma = prev.comma.override { nix = prev.lixPackageSets.stable.lix; };
     })
   ];
   nix = {
